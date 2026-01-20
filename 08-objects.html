@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+    <button onclick="
+        palyGame('heads')">heads</button>
+    <button onclick="
+    palyGame('tails')">tails</button>
+    <script>
+        // this obj only in this file
+        const product = {
+            // property value pair
+            name: 'socks',
+            price: 1090
+        }
+        console.log(typeof product);
+        // dot notation
+        console.log(product.price);
+        product.name = 'cotton socks';
+        console.log(product);   
+
+        // delete
+        delete product.newProrperty;
+        console.log(product);
+        
+
+        const product2 = {
+            name:'shirt',
+            'delivery-time': '1 day',
+            rating:{
+                starts:4.5,
+                count: 87
+            },
+            fun: function fun1(){
+                console.log('hello');
+                
+            }
+        }
+        console.log(product2);  
+        // bracket notation
+        console.log(product2['name']);
+        // console.log(product2.cost-p); 
+        console.log(product2['delivery-time']); 
+        console.log(product2['rating']);
+        console.log(product2.rating.count);
+        product2.fun();
+        
+        // JSON (java script object notation)
+        // it will not support func and ''
+        // more universal
+
+        //  {
+        //     "rate" : "0",
+        //  }
+        
+        // type of JSON is string
+        console.log(JSON.stringify(product2));
+        
+
+
+        // parse conv jason to java script obj
+        const jasonString = JSON.stringify(product2);
+        console.log(JSON.parse(jasonString));
+
+        // null used to make value intensionaly empty
+
+        // auto boxing = automatically wrapping value as special objects
+        console.log('varshitha'.length);
+        console.log('varshitha'.toUpperCase());
+        
+        // object1 = > reference
+        const object1 = {
+            message : 'hi'
+        }
+        // copy by references
+        const object2 = object1;
+        object1.message ='good';
+        // using object even though we are using const we can still change the value 
+        console.log(object1);  
+        console.log(object2);
+        // we can't compare obj directly
+        //  bcz it will compare the reference not value
+        const objects3 = {
+            message:'good'
+        }
+        console.log(objects3 === object1);
+
+        // true bcz both are point to same reference
+        console.log(object1 === object2);
+        
+         const object4 = {
+            message:'good',
+            price:899
+        }
+        // const message = object4.message;
+        // destructuring 
+        const { message,price }= object4
+        console.log(message,price);
+        
+        // shorthand property
+        const object5 = {
+            // message:message
+            message,
+            // method:function function1(){
+            //     console.log(message);
+            // }
+            method() {
+                console.log('short-hand method');
+            }
+        }
+        console.log(object5);
+        object5.method();
+        
+        // assigmnent
+        let greeting ='good morning';
+        console.log(greeting.repeat(6));
+
+        let score = JSON.parse(localStorage.getItem('score')) || {
+            wins:0,
+            losses:0
+        };
+        function palyGame(guess){
+            guess = guess.toLowerCase();
+            const result = Math.random() < 0.5 ? "heads" : "tails";
+            if (guess === result) {
+                score.wins += 1;
+                alert(`you win its ${result} 
+                wins:${score.wins} losses:${score.losses}`)
+            } else{
+                score.losses += 1;
+                alert(`oh you loss its ${result}
+                wins:${score.wins} losses:${score.losses}`)
+            }   
+            localStorage.setItem('score',JSON.stringify(score))
+        }
+    </script>
+</body>
+</html>

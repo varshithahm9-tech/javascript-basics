@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Variables</title>
+
+    <style></style>
+  </head>
+  <body>
+    <button onclick =  oncl()>+4</button>
+    <script>
+        let v = 2;
+        console.log(v);
+        let res = v + 8;
+        res = res + 6
+        console.log(typeof res); 
+        console.log( res); 
+        const v1 = "varshitha" ;
+        console.log(`my name is ${v1}`);
+        
+        // v1=0;  donst work (no reassignment)  
+        
+        // assignment
+        const c = 5;
+        const b = 3;
+        const s = 9;
+        let cost = c + (3*b) + s;
+        console.log(`Cost of food : $${cost}`);
+        console.log(cost = cost + cost*0.1);
+        let incre = 0
+       function oncl(){
+           incre += 4;
+           console.log(incre);
+           
+        }
+    </script>
+  </body>
+</html>

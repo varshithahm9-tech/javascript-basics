@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dom-projects</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+
+      .calculate-btn {
+        background-color: green;
+        color: white;
+        padding: 13px;
+        border: none;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .subscribe-button {
+        border: none;
+        background-color: black;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        cursor: pointer;
+      }
+      .is-subscribed {
+        background-color: rgb(240, 240, 240);
+        color: black;
+      }
+      .cost-input {
+        font-size: 15px;
+        padding: 10px;
+      }
+      .cost-error {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Youtube Subscribe Button</p>
+    <button onclick="subscribe()" class="js-subscribe-button subscribe-button">
+      Subscribe
+    </button>
+
+    <p>Amazon Shipping Calculator</p>
+    <input
+      placeholder="Cost of order"
+      class="js-cost-input cost-input"
+      onkeydown="handleCostKeyDown(event)"
+    />
+    <button onclick="calculateToatal()" class="calculate-btn">Calculate</button>
+    <p class="js-total-cost"></p>
+    <p class="js-cost-error cost-error"></p>
+
+    <script>
+      String(25);
+      console.log("25" - 5);
+      console.log("25" + 5);
+
+      // represents browser
+      //  we dont have type window manually javascrit automatically add it
+      console.log(window);
+      console.log(window.console);
+      window.console.log("window");
+
+      function handleCostKeyDown(event) {
+        if (event.key === "Enter") {
+          calculateToatal();
+        }
+      }
+      function calculateToatal() {
+        const InputElement = document.querySelector(".js-cost-input");
+        let cost = Number(InputElement.value);
+        //  value will string so we have use Number functions
+        if (cost < 0) {
+          document.querySelector(".js-cost-error").innerText =
+            "Error: cost cannot be less than $0";
+        } else if (cost < 40) {
+          cost = cost + 10;
+          console.log(cost, "after");
+          document.querySelector(".js-cost-error").innerText = "";
+        } else if (cost < 0) {
+          console.log(cost, "0");
+
+          document.querySelector(".js-cost-error").innerText =
+            "Error: cost cannot be less than $0";
+          re;
+        }
+        document.querySelector(".js-total-cost").innerText = `$${cost}`;
+      }
+      function subscribe() {
+        const buttonElement = document.querySelector(".js-subscribe-button");
+
+        //  innerText is used to even we have space/extra line in text
+        if (buttonElement.innerText === "Subscribe") {
+          buttonElement.innerText = "Subscribed";
+          buttonElement.classList.add("is-subscribed");
+        } else {
+          buttonElement.innerText = "Subscribe";
+          buttonElement.classList.remove("is-subscribed");
+        }
+      }
+    </script>
+  </body>
+</html>

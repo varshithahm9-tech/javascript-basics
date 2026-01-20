@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrays and loops</title>
+  </head>
+  <body>
+    <script>
+      // list of items
+      const myArray = [10, 20, 30];
+      console.log(myArray[0]);
+      myArray[1] = 80;
+      console.log(myArray, "after");
+
+      const secArray = [1, "hello", false, { name: "socks" }, [1, 2]];
+      console.log(typeof secArray);
+      console.log(secArray[4]);
+      // array type of object
+      // console.log( Array.isArray(secArray));  ==> true
+      console.log(Array.isArray(secArray));
+      console.log(secArray.length);
+
+      myArray.push(19);
+      console.log(myArray);
+
+      // splice ==>   index, num of values
+      myArray.splice(0, 1);
+      console.log(myArray);
+
+      // copy by reference
+      // const array1 = [1,2,3];
+      // const array2 = array1;
+      const array1 = [1, 2, 3];
+      const array2 = array1.slice();
+      array2.push(4);
+      console.log(array1);
+      console.log(array2);
+
+      // deconstructing
+
+      const [firstValue, secondValue] = [1, 2, 3];
+
+      // loops
+
+      let i = 1;
+      while (i <= 5) {
+        console.log(i);
+        i++;
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        console.log(i);
+      }
+
+      let randomNumber = 0;
+      while (randomNumber < 0.5) {
+        randomNumber = Math.random();
+      }
+
+      console.log(randomNumber);
+
+      const todoList = ["make dinner", "wash dishes", "watch youtube"];
+
+      for (let i = 0; i < todoList.length; i++) {
+        const value = todoList[i];
+        console.log(value);
+      }
+
+      // accumaltor Pattern
+      const nums = [1, 1, 3];
+      let total = 0;
+
+      for (let i = 0; i < nums.length; i++) {
+        const num = nums[i];
+        total += num;
+      }
+      console.log(total);
+
+      // numsDoubled is acc variable
+      const numsDoubled = [];
+      for (let i = 0; i < nums.length; i++) {
+        const num = nums[i];
+        numsDoubled.push(num * 2);
+      }
+      console.log(numsDoubled);
+
+      // break and continue
+
+      for (let i = 0; i <= 10; i++) {
+        if (i % 3 === 0) {
+          continue;
+        }
+        console.log(i);
+        if (i === 7) {
+          break;
+        }
+      }
+
+
+
+      // assignment
+
+      //   function arraySwap(array) {
+      //   const temp = array[0];
+      //   array[0] = array[array.length - 1];
+      //   array[array.length - 1] = temp;
+      //   console.log(array);
+      // }
+      function arraySwap(array) {
+        [array[0], array[array.length - 1]] = [
+          array[array.length - 1],
+          array[0],
+        ];
+        console.log(array);
+      }
+      arraySwap([1, 2]);
+      arraySwap(["hi", "hello", "bye"]);
+
+      function addOne(array) {
+        for (let i = 0; i < array.length; i++) {
+          array[i]++;
+         return array;
+        }
+      }
+        console.log(addOne([1, 29]));
+        console.log( addOne([80.0, 9088]));
+
+
+  function arraySerach(array){
+    if (array.includes('hi')){
+          console.log(2);  
+        } else {
+          console.log(-1);  
+        }
+  }
+  arraySerach(['hello','hi']);
+
+       
+    </script>
+  </body>
+</html>

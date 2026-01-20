@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booleans</title>
+</head>
+<body>
+    <button onclick =  oncl()>add</button>
+        <button onclick =  oncl1()>remove</button>
+    <script>
+        // console.log(3>5);
+        // console.log(typeof false);
+        // console.log(5 == '5');   
+        // console.log(5 !== '5'); 
+        // console.log(5 === '5'); 
+        
+        let age = 17
+        if(age >= 18)
+            console.log('your are eligible to drive'); 
+        else if (age >= 14){
+              console.log("almost there!!");       
+        }     
+        else {
+            console.log('oh sorry!! your eligible to drive');   
+        }
+        if (0){
+            console.log('truthy'); 
+        }
+        console.log(!0);
+        console.log('d'/9);
+        let var1;
+        console.log(var1);  
+        const result = 3>0 ? true : false  
+        console.log(result);
+        const currency = undefined || 'usd';
+        console.log(currency);
+        
+        
+        //assignment
+        let cart = 0;  
+
+        function oncl(){
+            cart += 1;
+            console.log(cart);
+        if(cart > 10 ) {
+            alert('cart is full')
+        } 
+        console.log(cart,"after");
+        
+        }
+        function oncl1(){
+            console.log(cart,"before");
+            
+            cart--;
+            
+            // console.log(cart);
+            if (cart === 0){
+            alert("not enough item in the cart")
+        }
+        }
+
+    </script>
+</body>
+</html>

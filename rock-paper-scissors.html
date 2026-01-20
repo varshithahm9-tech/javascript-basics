@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock paper scissors</title>
+  </head>
+  <body>
+    <p>Rock Paper Scissors</p>
+    <div>
+      <button
+        onclick="
+          const randomNum = Math.random();
+          let computerMove = '';
+          if(randomNum >= 0 && randomNum < 1/3){
+             computerMove = 'rock';
+          }else if(randomNum >= 1/3 && randomNum < 2/3){
+             computerMove ='paper';
+          }else if(randomNum >= 2/3 && randomNum < 1){
+             computerMove ='scissors';
+          }
+          console.log(computerMove);
+          let result = ''
+          if(computerMove === 'rock'){
+            result = 'Tie'
+          }else if (computerMove === 'paper'){
+            result = 'you lose'
+          }else if (computerMove === 'scissors'){
+            result = 'you win'
+          }
+          alert(`you picked rock. Computer picked ${computerMove}, so ${result}`)
+        "
+      >
+        Rock
+      </button>
+      <button
+        onclick="
+          const randomNum1 = Math.random();
+          let computerMove1 = '';
+          if(randomNum1 >= 0 && randomNum1 < 1/3){
+             computerMove1 = 'rock';
+          }else if(randomNum1 >= 1/3 && randomNum1 < 2/3){
+             computerMove1 ='paper';
+          }else if(randomNum1 >= 2/3 && randomNum1 < 1){
+             computerMove1 ='scissors';
+          }
+          console.log(computerMove1);
+          let result1 = ''
+          if(computerMove1 === 'rock'){
+            result1 = 'you win'
+          }else if (computerMove1 === 'paper'){
+            result1 = 'Tie'
+          }else if (computerMove1 === 'scissors'){
+            result1 = 'you lose'
+          }
+          alert(`you picked paper. Computer picked ${computerMove1}, so ${result1}`)
+        "
+      >
+        Paper
+      </button>
+      <button
+        onclick="
+          const randomNum2 = Math.random();
+          let computerMove2 = '';
+          if(randomNum2 >= 0 && randomNum2 < 1/3){
+             computerMove2 = 'rock';
+          }else if(randomNum2 >= 1/3 && randomNum2 < 2/3){
+             computerMove2 ='paper';
+          }else if(randomNum2 >= 2/3 && randomNum2 < 1){
+             computerMove2 ='scissors';
+          }
+          console.log(computerMove2);
+          let result2 = ''
+          if(computerMove2 === 'rock'){
+            result2 = 'you lose'
+          }else if (computerMove2 === 'paper'){
+            result2 = 'you win'
+          }else if (computerMove2 === 'scissors'){
+            result2 = 'Tie'
+          }
+          alert(`you picked scissors. Computer picked ${computerMove2}, so ${result2}`)
+        "
+      >
+        Scissors
+      </button>
+    </div>
+    <script></script>
+  </body>
+</html>

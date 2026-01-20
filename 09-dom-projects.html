@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom-projects</title>
+</head>
+<body>
+    <p>Youtube Subscribe Button</p>
+    <button onclick="subscribe()" class="js-subscribe-button">Subscribe</button>
+
+    <P>Amazon Shipping Calculator</P>
+    <input placeholder="Cost of order" class="js-cost-input" onkeydown="handleCostKeyDown(event)">
+    <button onclick="calculateToatal()"
+    >Calculate</button>
+    <p class="js-total-cost"></p>
+
+    <script>
+        String(25)
+        console.log('25' - 5);
+        console.log('25' + 5);
+
+        // represents browser 
+        //  we dont have type window manually javascrit automatically add it
+        console.log(window);
+        console.log(window.console);
+        window.console.log('window');
+
+        
+         
+        
+        function handleCostKeyDown(event){
+            if(event.key === 'Enter'){
+            calculateToatal();
+            }
+        }
+        function calculateToatal() {
+          const InputElement = document.querySelector('.js-cost-input');
+         let cost = Number(InputElement.value) ;
+        //  value will string so we have use Number functions
+
+         if(cost < 40){  
+
+            cost = cost + 10;
+            console.log(cost , "after");
+            
+        }else {
+            cost = cost
+        }
+        document.querySelector('.js-total-cost')
+        .innerText = `$${cost}`
+
+
+        }
+        function subscribe() {   
+            const buttonElement = document.querySelector('.js-subscribe-button');
+            //  innerText is used to even we have space/extra line in text 
+            if(buttonElement.innerText === 'Subscribe'){
+                buttonElement.innerText = 'Subscribed';
+            } else {
+                buttonElement.innerText = 'Subscribe';
+            }
+        }
+    </script>
+</body>
+</html>
